@@ -1,0 +1,73 @@
+* {box-sizing:border-box}
+:root {--gold:#ffcc59; --cyan:#60ecff; --line:#334360; --muted:#a0aec8; --bg:#0d1122; font-family:system-ui,sans-serif; color:#f3f5ff; background:var(--bg); color-scheme:dark}
+body {margin:0; min-height:100vh; display:grid; place-items:center; background:radial-gradient(ellipse at 30% 55%,#1e2544,transparent 62%),linear-gradient(120deg,#0d1328,#0b0c1a)}
+.cabinet {width:min(1100px,94vw); margin:22px auto}
+header,footer,.hud,.fuses,.stats>div {display:flex; align-items:center}
+header {margin-bottom:20px; gap:20px}
+h1 {margin:0; font:1000 italic clamp(30px,5.1vw,62px)/1 system-ui,sans-serif; letter-spacing:-.05em; color:#f6fafc; text-shadow:0 4px #375885, 0 7px #05091a; transform:skewX(-5deg)}
+h1 em {color:var(--gold); text-shadow:0 4px #b65439,0 7px #06091b}
+.gameTag,small,footer,.footnote {font:13px monospace; letter-spacing:.04em; color:var(--muted)}
+.gameTag {border-left:2px solid #485574; padding:6px 0 6px 20px; letter-spacing:.21em}
+button {border:1px solid #536685; padding:12px 18px; background:#1b253f; color:inherit; font:700 16px monospace; border-radius:6px; cursor:pointer; touch-action:manipulation; box-shadow:0 3px #070d21}
+button:enabled:hover,button:focus-visible {outline:2px solid #9deeff; outline-offset:2px}
+button:active {transform:translateY(2px); box-shadow:none}
+button:disabled {opacity:.55; cursor:default}
+#fx {margin-left:auto; font-size:13px; padding:9px 14px}
+#fx[aria-pressed=true] {color:var(--cyan)}
+main {display:grid; grid-template-columns:minmax(0,1fr) clamp(248px,25vw,306px); grid-template-areas:'hud hud' 'game aside'; gap:18px}
+.hud {grid-area:hud; justify-content:space-between; background:#151d35; border:1px solid var(--line); padding:14px 28px; border-radius:8px; gap:8px}
+.hud>div {display:grid; gap:6px}
+strong {font:bold clamp(21px,2.4vw,32px)/1 monospace; letter-spacing:.02em; color:#fff}
+#clock {color:var(--cyan)}
+#score {color:var(--gold)}
+.fuses {gap:5px; height:clamp(21px,2.4vw,32px)}
+i {display:inline-block; width:19px; height:22px; background:#fa6177; clip-path:polygon(25% 0,75% 0,75% 14%,100% 14%,100% 85%,75% 85%,75% 100%,25% 100%,25% 85%,0 85%,0 14%,25% 14%)}
+i.dead {background:#3a465c}
+.stage {grid-area:game; position:relative; border:3px solid #445172; border-radius:8px; box-shadow:0 6px 0 #070b1a; overflow:hidden; align-self:center}
+canvas {display:block; width:100%; aspect-ratio:384/284; image-rendering:pixelated; touch-action:manipulation}
+#overlay:not([hidden]) {position:absolute; inset:0; background:#070e20cf; display:grid; place-content:center; text-align:center; pointer-events:none; padding:12px}
+#message {font:900 italic clamp(26px,4.2vw,55px)/1 system-ui; color:var(--gold); letter-spacing:-.04em}
+#result {font:600 clamp(13px,1.3vw,20px) monospace; color:var(--cyan)}
+aside {grid-area:aside; display:flex; flex-direction:column; padding:clamp(16px,2vw,25px); gap:18px; border:1px solid var(--line); border-radius:8px; background:#151d35; justify-content:center}
+h2 {font-size:clamp(22px,2.1vw,28px); margin:0; letter-spacing:-.04em; line-height:1.04}
+p {color:#b7c5e1; margin:14px 0 0; font-size:15px; line-height:1.42}
+.stats {border-block:1px solid var(--line); padding:13px 0; display:grid; gap:10px; font:16px monospace}
+.stats>div {justify-content:space-between; gap:10px}
+.stats b {color:#fff}
+.actions {display:grid; gap:14px}
+#action {color:#17192b; background:var(--gold); border:0; box-shadow:0 4px #ac572f; text-transform:uppercase; font-weight:900}
+#boost {background:#153552; color:var(--cyan); border-color:#346488; display:flex; align-items:center; justify-content:space-between; gap:5px}
+#charge {font-size:12px}
+.footnote {font-size:12px; line-height:1.55}
+footer {justify-content:space-between; padding-top:22px}
+.sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+@media(min-width:881px) and (max-height:840px) {
+  .cabinet {width:min(950px,93vw); margin:18px auto}
+  header {margin-bottom:15px}
+  h1 {font-size:42px}
+  .hud {padding:10px 24px}
+  aside {gap:13px; padding:16px}
+  p {font-size:14px; margin-top:10px}
+  .stats {gap:6px; padding:9px 0}
+  footer {padding-top:16px}
+}
+@media(max-width:880px) {
+  body {align-items:start}
+  main {grid-template-columns:1fr; grid-template-areas:'hud' 'game' 'aside'; gap:12px}
+  .cabinet {max-width:620px; margin:14px auto}
+  header {margin-bottom:15px; gap:8px}
+  .gameTag, footer, #guide p+p {display:none}
+  .hud {padding:11px 12px}
+  small {font-size:11px}
+  .fuses {gap:4px}
+  i {height:17px; width:12px}
+  aside {padding:14px; gap:13px}
+  .actions {order:-1; grid-template-columns:1fr 1fr; gap:10px}
+  .actions button {padding:12px 8px; font-size:14px}
+  .stats {display:flex; justify-content:space-between; padding:9px 0}
+  .stats>div {gap:7px}
+  h2 {font-size:20px}
+  p {font-size:14px; margin-top:6px}
+  .footnote {font-size:11px}
+  #fx {padding:9px 8px; font-size:12px}
+}

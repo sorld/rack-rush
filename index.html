@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1122">
+  <title>Rack Rush • Night shift</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cabinet">
+    <header>
+      <h1>RACK <em>RUSH</em></h1>
+      <span class="gameTag">NIGHT SHIFT</span>
+      <button id="fx" aria-pressed="false">Sound off</button>
+    </header>
+    <main>
+      <div class="hud">
+        <div><small>TIME LEFT</small><strong id="clock">01:00</strong></div>
+        <div><small>SCORE</small><strong id="score">000000</strong></div>
+        <div><small>STREAK</small><strong id="streak">0</strong></div>
+        <div><small>FUSES</small><div class="fuses" id="fuses"><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="stage">
+        <canvas id="board" width="384" height="284" aria-label="Repair room with three rows of four racks. Select flashing racks by key or tap."></canvas>
+        <div id="overlay" hidden><h2 id="message"></h2><p id="result"></p></div>
+      </div>
+      <aside>
+        <div id="guide">
+          <h2 id="status">Keep the lights on.</h2>
+          <p>Click a flashing rack or press its key. Your bot flies there and repairs it automatically.</p>
+          <p>Each missed alarm burns a fuse. Survive <b>60 seconds</b> with at least one left.</p>
+        </div>
+        <div class="stats">
+          <div><small>REPAIRED</small><b id="repairs">0</b></div>
+          <div><small>BEST SCORE</small><b id="best">0</b></div>
+        </div>
+        <div class="actions">
+          <button id="action">Start shift</button>
+          <button id="boost" disabled>Boost <span id="charge">SPACE</span></button>
+        </div>
+        <div class="footnote">Boost speeds up travel and repairs for 2.4s. Recharges in 10s.</div>
+      </aside>
+    </main>
+    <footer><span>1 2 3 4 &nbsp; / &nbsp; Q W E R &nbsp; / &nbsp; A S D F</span><span>SPACE Boost &nbsp; · &nbsp; P Pause</span></footer>
+    <div id="live" class="sr" role="status" aria-live="polite"></div>
+  </div>
+  <script src="game.js"></script>
+  <script src="paint.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
